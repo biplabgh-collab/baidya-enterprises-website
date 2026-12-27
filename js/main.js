@@ -44,16 +44,27 @@
     }, 2800);
   }
 
-  // Interactive Hero Slideshow (Auto + Prev/Next + Dots + Pause on Hover)
+  // Interactive Hero Slideshow with Animated Progress Bar + Bengali Titles
   const slides = Array.from(document.querySelectorAll('#hero-slides .slide'));
   const dotsWrap = document.getElementById('slider-dots');
   const prevBtn = document.getElementById('slide-prev');
   const nextBtn = document.getElementById('slide-next');
   const sliderFrame = document.getElementById('hero-slider-frame');
+  const progressFill = document.getElementById('slider-progress-fill');
+  const SLIDE_MS = 4800;
 
   if (slides.length > 0 && dotsWrap) {
     let current = 0;
     let timer = null;
+
+    const restartProgress = () => {
+      if (!progressFill) return;
+      progressFill.style.transition = 'none';
+      progressFill.style.width = '0%';
+      void progressFill.offsetWidth;
+      progressFill.style.transition = `width ${SLIDE_MS}ms linear`;
+      progressFill.style.width = '100%';
+    };
 
     const dots = slides.map((_, idx) => {
       const btn = document.createElement('button');
@@ -70,10 +81,17 @@
       current = (idx + slides.length) % slides.length;
       slides[current].classList.add('show');
       dots[current].classList.add('active');
+      restartProgress();
     };
 
-    const startTimer = () => { timer = setInterval(() => goTo(current + 1), 4500); };
-    const stopTimer = () => { if (timer) clearInterval(timer); };
+    const startTimer = () => {
+      restartProgress();
+      timer = setInterval(() => goTo(current + 1), SLIDE_MS);
+    };
+    const stopTimer = () => {
+      if (timer) clearInterval(timer);
+      if (progressFill) progressFill.style.transition = 'none';
+    };
     const resetTimer = () => { stopTimer(); startTimer(); };
 
     if (prevBtn) prevBtn.addEventListener('click', () => { goTo(current - 1); resetTimer(); });
@@ -85,7 +103,36 @@
     startTimer();
   }
 
-  // Scroll Reveal via IntersectionObserver (smooth & reliable)
+  // 3D Tilt + Dynamic Specular Light Glare on Hero Slider & 3D Cards
+  if (window.matchMedia('(pointer: fine)').matches) {
+    if (sliderFrame) {
+      sliderFrame.addEventListener('mousemove', (e) => {
+        const r = sliderFrame.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        sliderFrame.style.transform = `rotateY(${(x - 0.5) * 10}deg) rotateX(${-(y - 0.5) * 10}deg)`;
+        sliderFrame.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        sliderFrame.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      });
+      sliderFrame.addEventListener('mouseleave', () => {
+        sliderFrame.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    document.querySelectorAll('.tilt-3d').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const dx = (e.clientX - r.left) / r.width - 0.5;
+        const dy = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `translateY(-8px) rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // 3D Scroll Reveal via IntersectionObserver
   const reveals = Array.from(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
@@ -95,7 +142,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.10 });
     reveals.forEach((el) => io.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add('visible'));
@@ -122,7 +169,6 @@
       a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
     });
 
-    // Smart Scroll Button: shows ↓ near top to scroll smoothly down, switches to ↑ once scrolled
     if (pageScrollBtn) {
       if (scrollY > 360) {
         pageScrollBtn.textContent = '↑';
@@ -153,7 +199,7 @@
     });
   }
 
-  // Service Picker Buttons -> Scroll to Form & Preselect Service
+  // Service Picker Buttons -> Scroll to Form & Preselect
   document.querySelectorAll('.pick-service').forEach((btn) => {
     btn.addEventListener('click', () => {
       const sv = document.getElementById('sv');

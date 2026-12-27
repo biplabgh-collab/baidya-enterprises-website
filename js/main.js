@@ -4,7 +4,7 @@
     window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   };
 
-  // Year
+  // Dynamic Year
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
 
@@ -17,77 +17,143 @@
       menuBtn.setAttribute('aria-expanded', String(isOpen));
     });
     mainNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => mainNav.classList.remove('open'));
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 
-  // Rotating hero service word
+  // Smooth Rotating Service Word in Hero
   const wordEl = document.getElementById('rotating-word');
   if (wordEl) {
     const words = ['Aya Service', 'Home Nursing', 'Elderly Care', 'Interior Design'];
     let wi = 0;
     setInterval(() => {
       wordEl.style.opacity = '0';
+      wordEl.style.transform = 'translateY(-6px)';
       setTimeout(() => {
         wi = (wi + 1) % words.length;
         wordEl.textContent = words[wi];
-        wordEl.style.opacity = '1';
+        wordEl.style.transform = 'translateY(6px)';
+        requestAnimationFrame(() => {
+          wordEl.style.opacity = '1';
+          wordEl.style.transform = 'translateY(0)';
+        });
       }, 260);
-    }, 2600);
+    }, 2800);
   }
 
-  // Hero Slideshow with dots
-  const slides = Array.from(document.querySelectorAll('#hero-slides img'));
+  // Interactive Hero Slideshow (Auto + Prev/Next + Dots + Pause on Hover)
+  const slides = Array.from(document.querySelectorAll('#hero-slides .slide'));
   const dotsWrap = document.getElementById('slider-dots');
+  const prevBtn = document.getElementById('slide-prev');
+  const nextBtn = document.getElementById('slide-next');
+  const sliderFrame = document.getElementById('hero-slider-frame');
+
   if (slides.length > 0 && dotsWrap) {
     let current = 0;
+    let timer = null;
+
     const dots = slides.map((_, idx) => {
       const btn = document.createElement('button');
       btn.setAttribute('aria-label', 'Slide ' + (idx + 1));
       if (idx === 0) btn.classList.add('active');
-      btn.addEventListener('click', () => goTo(idx));
+      btn.addEventListener('click', () => { goTo(idx); resetTimer(); });
       dotsWrap.appendChild(btn);
       return btn;
     });
+
     const goTo = (idx) => {
       slides[current].classList.remove('show');
       dots[current].classList.remove('active');
-      current = idx;
+      current = (idx + slides.length) % slides.length;
       slides[current].classList.add('show');
       dots[current].classList.add('active');
     };
-    setInterval(() => goTo((current + 1) % slides.length), 4200);
+
+    const startTimer = () => { timer = setInterval(() => goTo(current + 1), 4500); };
+    const stopTimer = () => { if (timer) clearInterval(timer); };
+    const resetTimer = () => { stopTimer(); startTimer(); };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { goTo(current - 1); resetTimer(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { goTo(current + 1); resetTimer(); });
+    if (sliderFrame) {
+      sliderFrame.addEventListener('mouseenter', stopTimer);
+      sliderFrame.addEventListener('mouseleave', startTimer);
+    }
+    startTimer();
   }
 
-  // Scroll Progress Bar + Active Nav + Reveal
+  // Scroll Reveal via IntersectionObserver (smooth & reliable)
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('visible'));
+  }
+
+  // Scroll Progress Bar + Header Shadow + Active Nav + Smart Page Scroll Button
   const bar = document.getElementById('scroll-bar');
+  const header = document.getElementById('site-header');
   const navLinks = Array.from(document.querySelectorAll('#main-nav a[href^="#"]'));
   const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  const reveals = Array.from(document.querySelectorAll('.reveal'));
+  const pageScrollBtn = document.getElementById('page-scroll-btn');
 
   const onScroll = () => {
     const scrollY = window.scrollY;
     const docH = document.documentElement.scrollHeight - window.innerHeight;
     if (bar && docH > 0) bar.style.width = Math.min(100, (scrollY / docH) * 100) + '%';
+    if (header) header.classList.toggle('scrolled', scrollY > 30);
 
     let activeId = 'home';
     sections.forEach((sec) => {
-      if (sec.offsetTop <= scrollY + 120) activeId = sec.id;
+      if (sec.offsetTop <= scrollY + 130) activeId = sec.id;
     });
     navLinks.forEach((a) => {
       a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
     });
 
-    const trigger = window.innerHeight - 50;
-    reveals.forEach((el) => {
-      if (el.getBoundingClientRect().top < trigger) el.classList.add('visible');
-    });
+    // Smart Scroll Button: shows ↓ near top to scroll smoothly down, switches to ↑ once scrolled
+    if (pageScrollBtn) {
+      if (scrollY > 360) {
+        pageScrollBtn.textContent = '↑';
+        pageScrollBtn.setAttribute('aria-label', 'Scroll to Top');
+        pageScrollBtn.setAttribute('title', 'Back to Top');
+        pageScrollBtn.dataset.dir = 'up';
+      } else {
+        pageScrollBtn.textContent = '↓';
+        pageScrollBtn.setAttribute('aria-label', 'Scroll Down');
+        pageScrollBtn.setAttribute('title', 'Scroll to Services');
+        pageScrollBtn.dataset.dir = 'down';
+      }
+    }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('load', onScroll);
   onScroll();
 
-  // Service Picker Buttons -> scroll to form & preselect
+  if (pageScrollBtn) {
+    pageScrollBtn.addEventListener('click', () => {
+      if (pageScrollBtn.dataset.dir === 'up') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const services = document.getElementById('services');
+        if (services) services.scrollIntoView({ behavior: 'smooth' });
+        else window.scrollBy({ top: window.innerHeight * 0.85, behavior: 'smooth' });
+      }
+    });
+  }
+
+  // Service Picker Buttons -> Scroll to Form & Preselect Service
   document.querySelectorAll('.pick-service').forEach((btn) => {
     btn.addEventListener('click', () => {
       const sv = document.getElementById('sv');
@@ -97,7 +163,7 @@
     });
   });
 
-  // Gallery Filters
+  // Gallery Category Filters
   const filterBtns = document.querySelectorAll('.filter-btn');
   const tiles = document.querySelectorAll('.gallery-tile');
   filterBtns.forEach((btn) => {
@@ -113,7 +179,7 @@
     });
   });
 
-  // Gallery Lightbox
+  // Gallery Full-Screen Lightbox
   const lightbox = document.getElementById('lightbox');
   const lightImg = document.getElementById('lightbox-img');
   const lightCap = document.getElementById('lightbox-cap');

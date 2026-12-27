@@ -1,17 +1,20 @@
-M/s Baidya Enterprises — Complete Website Package (v3 - SEO Ready)
-==================================================================
+M/s Baidya Enterprises — Complete All-in-One HD Website Package (v6)
+====================================================================
 
-What's Included:
-- index.html          (Full responsive website + Open Graph, Twitter Card & LocalBusiness JSON-LD SEO)
-- css/style.css       (Modern corporate styling, mobile responsive, smooth animations)
-- js/main.js          (Pure vanilla JavaScript - works offline too, no jQuery required)
-- robots.txt          (Search engine crawling rules)
-- sitemap.xml         (XML sitemap for Google Search Console)
-- images/logo.png     (Your exact original logo preserved)
-- images/*            (All fallback service photos & interior SVGs)
+Everything is already packed inside — NO extra image download needed!
 
-How to Use:
-1. Unzip this folder and open index.html in Chrome/Edge/Safari.
-2. Upload all files inside baidya-enterprises-website/ to GitHub Pages, Netlify, or cPanel.
-3. Optional: If you want to use your own custom domain (e.g., baidyaenterprises.in), update the domain URL in index.html (canonical, og:url, og:image, JSON-LD), robots.txt, and sitemap.xml.
-4. Optional: To replace the fallback photos with the 9 HD generated images from chat, save them inside images/ as hero.png, aya.png, nurse.png, elder.png, house.png, living.png, bedroom.png, kitchen.png, and office.png — they load automatically!
+Included:
+- index.html      (Modern corporate responsive site + Full SEO, Open Graph, LocalBusiness Schema)
+- css/style.css   (Ken Burns hero slider, floating ambient orbs, smooth animations, scroll buttons)
+- js/main.js      (Pure vanilla JS, offline-ready, interactive slider, gallery lightbox, WhatsApp form)
+- robots.txt      (SEO crawling rules)
+- sitemap.xml     (XML sitemap for Google Search Console)
+- images/logo.png (Your exact original M/s Baidya Enterprises logo)
+- images/hero.jpg, aya.jpg, nurse.jpg, elder.jpg, house.jpg, living.jpg, bedroom.jpg, kitchen.jpg, office.jpg
+                  (All 9 brand-new crisp HD realistic photographs!)
+
+How to publish on GitHub Pages:
+1. Extract this ZIP file.
+2. Open your GitHub repository (biplabgh-collab/baidya-enterprises-website).
+3. Upload everything inside the baidya-enterprises-website/ folder (replace old index.html, css, js, and images).
+4. Commit changes, wait 1-2 minutes, and hard-refresh (Ctrl + Shift + R) your live site!

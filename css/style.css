@@ -717,3 +717,137 @@ a { color: inherit; text-decoration: none; }
     font-size: 12.5px;
   }
 }
+
+
+/* =========================================================
+   v12: Clean Bottom Caption Strip (No Image Overlap)
+   ========================================================= */
+.slider-ambient-vignette,
+.slider-light-beam,
+.slider-spotlight,
+.tilt-glare,
+.slide::after {
+  display: none !important;
+  animation: none !important;
+}
+
+.slider-frame {
+  display: flex;
+  flex-direction: column;
+  background: #0b237a;
+  border: 4px solid #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.slides {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #0c1942;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.slide.show {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none !important;
+}
+
+.slide-caption {
+  position: fixed;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slide-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  font-size: 17px;
+  z-index: 10;
+}
+
+.slider-dots {
+  position: static;
+  transform: none;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px 4px;
+  background: #0b237a;
+  z-index: 10;
+}
+
+.slider-progress {
+  position: static;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  z-index: 10;
+}
+
+#slider-caption-bar {
+  background: #0b237a;
+  color: #ffffff;
+  padding: 12px 18px 16px;
+  border-top: 3px solid #f5b800;
+  text-align: left;
+}
+
+#slider-caption-bar .slide-pill {
+  opacity: 1;
+  transform: none;
+  margin-bottom: 6px;
+}
+
+#slider-caption-bar .slide-bn-title {
+  opacity: 1;
+  transform: none;
+  color: #ffffff;
+  font-size: clamp(18px, 2.2vw, 24px);
+  margin-bottom: 3px;
+}
+
+#slider-caption-bar .slide-bn-sub {
+  opacity: 1;
+  transform: none;
+  color: #dce8ff;
+  font-size: 14px;
+}
+
+@media (max-width: 560px) {
+  .slider-frame {
+    border-width: 3px;
+    border-radius: 18px;
+  }
+  #slider-caption-bar {
+    padding: 12px 14px 14px;
+  }
+  #slider-caption-bar .slide-bn-title {
+    font-size: 18px;
+  }
+  #slider-caption-bar .slide-bn-sub {
+    font-size: 12.5px;
+  }
+}

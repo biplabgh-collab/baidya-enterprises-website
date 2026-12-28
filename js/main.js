@@ -57,6 +57,15 @@
     let current = 0;
     let timer = null;
 
+    const captionBar = document.getElementById('slider-caption-bar');
+    const syncCaption = (idx) => {
+      if (!captionBar) return;
+      const cap = slides[idx]?.querySelector('.slide-caption');
+      captionBar.innerHTML = cap ? cap.innerHTML : '';
+    };
+    syncCaption(0);
+
+
     const restartProgress = () => {
       if (!progressFill) return;
       progressFill.style.transition = 'none';
@@ -81,6 +90,7 @@
       current = (idx + slides.length) % slides.length;
       slides[current].classList.add('show');
       dots[current].classList.add('active');
+      syncCaption(current);
       restartProgress();
     };
 

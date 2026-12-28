@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://baidyaenterprises.com/sitemap.xml
+Sitemap: https://biplabgh-collab.github.io/baidya-enterprises-website/sitemap.xml

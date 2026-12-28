@@ -1,15 +1,19 @@
-M/s Baidya Enterprises — Complete All-in-One 3D Animated Website (v10)
-======================================================================
+M/s Baidya Enterprises — Complete GitHub Pages Website Package (v11)
+====================================================================
 
-Everything is packed inside (all 10 images + code + SEO + CNAME):
-- Removed blinking/floating logo orb over the hero slider
-- 5 HD Hero Slides with animated volumetric light beam, spotlight glow, progress bar & unique animated Bengali title/subtitle on every photo
-- Crisp SVG Facebook icon linked to https://www.facebook.com/ (Topbar, Hero, Contact, Footer & Floating Icon)
-- 3D perspective tilt + specular glare on slider, service cards, gallery & info cards
-- Cache-busting (?v=10) so Desktop Chrome loads updates immediately
-- CNAME, robots.txt, sitemap.xml & LocalBusiness Schema set for baidyaenterprises.com
+Ready for direct GitHub Pages upload (NO CNAME file included!).
+Live URL: https://biplabgh-collab.github.io/baidya-enterprises-website/
 
-To update on GitHub Pages:
-1. Extract this ZIP.
-2. Upload all files inside baidya-enterprises-website/ to your repository (replace old files) and Commit changes.
-3. Wait 1-2 minutes and refresh.
+What's Updated in v11:
+- Replaced harsh diagonal light beam/spotlight with a clean, soft ambient edge vignette so HD photos look sharp and natural.
+- Added frosted glassmorphism caption bar over hero slides with an animated gradient top border and smooth Bengali title/subtitle entrance.
+- Switched canonical, Open Graph, robots.txt, and sitemap.xml back to GitHub Pages URL (no CNAME file).
+- Cache-busting updated to ?v=11 so Desktop Chrome refreshes immediately.
+- All 10 images included inside images/ (original logo.png + 9 HD realistic photos).
+- Facebook icon linked to https://www.facebook.com/, WhatsApp form & +91 87772 19678 ready.
+
+How to Upload on GitHub:
+1. Extract this ZIP file.
+2. Open your repository: biplabgh-collab/baidya-enterprises-website
+3. Upload everything inside baidya-enterprises-website/ (replace old files) and click Commit changes.
+4. Wait 1-2 minutes and refresh https://biplabgh-collab.github.io/baidya-enterprises-website/ with Ctrl + Shift + R.
